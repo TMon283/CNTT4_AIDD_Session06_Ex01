@@ -8,7 +8,8 @@ Thiết kế: `docs/design/rooms.png` (màn Phòng họp), `docs/design/my-booki
 1. **Màu chính `#b3121b`.** Nút chính (Đặt phòng, Đặt phòng này) nền `#b3121b` chữ trắng; mục menu đang chọn chữ `#b3121b` có gạch dưới cùng màu.
    Kiểm: DevTools → computed `background-color` của nút chính và `color` của mục đang chọn là `rgb(179, 18, 27)`.
 2. **Ngày hiển thị dạng ngày/tháng/năm** (`14/12/2026`) ở mọi chữ người dùng đọc. API và DB vẫn giữ `2026-12-14`.
-   Kiểm: không có chuỗi `2026-12-` nào hiện trên trang; Network → payload/response vẫn là `YYYY-MM-DD`.
+   Ô chọn ngày/giờ của trình duyệt cũng vậy: tự hiển thị `dd/mm/yyyy` và giờ 24h, không phụ thuộc ngôn ngữ trình duyệt (Chrome tiếng Anh hiện `12/17/2026`, `09:00 AM` là sai).
+   Kiểm: không có chuỗi `2026-12-` nào hiện trên trang; mở form Đặt phòng trên Chrome tiếng Anh → vẫn thấy `17/12/2026`, `09:00`; Network → payload vẫn là `YYYY-MM-DD`.
 3. **Danh sách nào cũng là thẻ, không dùng `<table>`.** Ở bề rộng 390px thẻ xếp một cột, không cuộn ngang.
    Kiểm: `document.querySelectorAll('table').length === 0`; thu cửa sổ 390px.
 4. **Hủy lịch = đổi trạng thái thành đã hủy, không xóa dòng.** Thẻ vẫn còn, có nhãn "Đã hủy", không còn nút Hủy lịch. Lịch đã hủy không chặn giờ đó nữa.
